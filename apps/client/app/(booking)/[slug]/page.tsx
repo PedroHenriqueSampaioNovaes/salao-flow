@@ -41,7 +41,6 @@ export default async function BookingPage({
         slug,
       }),
     ]);
-  console.log(bookingInfos);
 
   if (!bookingInfos || !bookingInfos.status) return notFound();
 
