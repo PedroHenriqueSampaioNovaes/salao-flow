@@ -1,3 +1,4 @@
+import { Metadata } from 'next';
 import Image from 'next/image';
 import { MapPin, Phone } from 'lucide-react';
 import { notFound } from 'next/navigation';
@@ -6,6 +7,25 @@ import getBarbershopBookingInfosAction from '@/app/actions/get-barbershop-bookin
 import getAvailableTimeSlotsForBookingAction from '@/app/actions/get-available-time-slots-for-booking';
 
 import BookingFormContainer from './_components/BookingFormContainer';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+
+  const { data: bookingInfos } = await getBarbershopBookingInfosAction(slug);
+
+  if (!bookingInfos || !bookingInfos.status) {
+    return notFound();
+  }
+
+  return {
+    title: `${bookingInfos.name} - ${bookingInfos.address} | Faça Agendamentos Online`,
+    description: `Confira a barbearia ${bookingInfos.name} em ${bookingInfos.address} - Escolha profissional, serviço e os horários disponíveis em qualquer momento!`,
+  };
+}
 
 export default async function BookingPage({
   params,
@@ -21,6 +41,7 @@ export default async function BookingPage({
         slug,
       }),
     ]);
+  console.log(bookingInfos);
 
   if (!bookingInfos || !bookingInfos.status) return notFound();
 
