@@ -14,14 +14,15 @@ export default async function BookingPage({
 }) {
   const { slug } = await params;
 
-  const { data: bookingInfos } = await getBarbershopBookingInfosAction(slug);
+  const [{ data: bookingInfos }, { data: timeSlotsByProfessionalAndDate, ok }] =
+    await Promise.all([
+      getBarbershopBookingInfosAction(slug),
+      getAvailableTimeSlotsForBookingAction({
+        slug,
+      }),
+    ]);
 
   if (!bookingInfos || !bookingInfos.status) return notFound();
-
-  const { data: timeSlotsByProfessionalAndDate, ok } =
-    await getAvailableTimeSlotsForBookingAction({
-      slug,
-    });
 
   if (!ok) return notFound();
 
