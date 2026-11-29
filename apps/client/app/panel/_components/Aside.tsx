@@ -80,7 +80,7 @@ export default function Aside() {
     >
       <nav
         className={cn(
-          'bg-white w-(--sidebar) overflow-y-auto p-4 max-lg:pt-16 flex flex-col gap-2 border-r border-neutral/20 transition duration-300',
+          'bg-white w-(--sidebar) overflow-y-auto p-4 max-lg:pt-[calc(var(--header)+1rem)] flex flex-col gap-2 border-r border-neutral/20 transition duration-300',
           !isOpen && 'max-lg:-translate-x-full',
         )}
       >
