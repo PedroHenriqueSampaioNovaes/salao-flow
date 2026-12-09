@@ -2,20 +2,11 @@
 
 import { useClientsContext } from '@/src/common/contexts/clients-context';
 
-import PageHeader from '../../_components/PageHeader';
-
-import CreateClientDialog from './CreateClientDialog';
 import ClientRow from './ClientRow';
 
 import { useDeleteClient } from '../_hooks/useDeleteClient';
 
-import {
-  Table,
-  TableBody,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/src/components/ui/table';
+import { Table, TableBody } from '@/src/components/ui/table';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -27,46 +18,28 @@ import {
   AlertDialogTitle,
 } from '@/src/components/ui/alert-dialog';
 import EmptyClientsRow from './EmptyClientsRow';
+import ClientsTableHeader from './ClientsTableHeader';
 
-const columns = ['Cliente', 'Telefone', 'Visitas', 'Status'];
-
-export default function Clients() {
+export default function ClientsTable() {
   const { clients } = useClientsContext();
   const { clientToDelete, requestDelete, cancelDelete, confirmDelete } =
     useDeleteClient();
 
   return (
-    <div>
-      <PageHeader
-        title="Clientes"
-        description="Gerencie contatos, visitas e histórico dos seus clientes."
-        action={<CreateClientDialog />}
-      />
-
-      <div className="bg-white rounded-2xl shadow shadow-neutral/20 overflow-x-auto">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              {columns.map((column, index) => (
-                <TableHead key={column} wide={index === 0}>
-                  {column}
-                </TableHead>
-              ))}
-              <TableHead className="text-right">Ações</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {clients.map((client) => (
-              <ClientRow
-                key={client.id}
-                client={client}
-                onDelete={requestDelete}
-              />
-            ))}
-            {clients.length === 0 && <EmptyClientsRow />}
-          </TableBody>
-        </Table>
-      </div>
+    <div className="bg-white rounded-2xl shadow shadow-neutral/20 overflow-x-auto">
+      <Table>
+        <ClientsTableHeader />
+        <TableBody>
+          {clients.map((client) => (
+            <ClientRow
+              key={client.id}
+              client={client}
+              onDelete={requestDelete}
+            />
+          ))}
+          {clients.length === 0 && <EmptyClientsRow />}
+        </TableBody>
+      </Table>
 
       <AlertDialog
         open={!!clientToDelete}
