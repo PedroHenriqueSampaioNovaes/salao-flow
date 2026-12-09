@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   description: 'Defina uma nova senha para acessar sua conta.',
 };
 
+export const instant = false;
+
 export default async function ResetPasswordPage({
   searchParams,
 }: {
@@ -25,8 +27,8 @@ export default async function ResetPasswordPage({
             Link inválido
           </h1>
           <p className="text-sm text-primary">
-            Este link de redefinição de senha é inválido ou expirou. Solicite
-            um novo link para continuar.
+            Este link de redefinição de senha é inválido ou expirou. Solicite um
+            novo link para continuar.
           </p>
           <Link href="/forgot-password" className="link">
             Solicitar novo link
