@@ -72,7 +72,7 @@ export default function NewAppointmentDialogContent({
     formState: { errors, isSubmitting },
   } = methods;
 
-  if (!isReady || !timeSlotsByProfessionalAndDate) {
+  if (!isReady) {
     return (
       <DialogContent showCloseButton={false}>
         <div className="flex items-center justify-center py-16">
@@ -82,6 +82,7 @@ export default function NewAppointmentDialogContent({
     );
   }
 
+  if (!timeSlotsByProfessionalAndDate) return null;
   return (
     <FormProvider {...methods}>
       <DialogContent showCloseButton={false}>
