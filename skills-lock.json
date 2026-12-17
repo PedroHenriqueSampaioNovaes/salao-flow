@@ -1,41 +1,48 @@
 {
-  "version": 1,
   "skills": {
     "caveman": {
-      "source": "juliusbrussee/caveman",
-      "sourceType": "github",
+      "computedHash": "e1c739abf9187d064075ee91f4d8c74daa97a3caa4a8630861b12acf0cd79e5a",
       "skillPath": "skills/caveman/SKILL.md",
-      "computedHash": "7935e83f9c6a8b7cbb5404d144b0d19e3ba93583f4388301c3dada37cd25adf8"
+      "source": "juliusbrussee/caveman",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
     },
     "nodejs-backend-patterns": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "plugins/javascript-typescript/skills/nodejs-backend-patterns/SKILL.md",
-      "computedHash": "3d6cbc12f720d8f02e1936c3e7fab78245eaa69500edbceea93d493d4ece6094"
+      "source": "wshobson/agents",
+      "sourceType": "github"
     },
     "setup-pre-commit": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
+      "computedHash": "0f8228fa463619b95818df7e86457b1f549ca8740315a166251db986e7028261",
       "skillPath": "skills/misc/setup-pre-commit/SKILL.md",
-      "computedHash": "f2ce8663857d919cf7e4146cd716b0aee1757b85123b758e6e7d98fcbaf14054"
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     },
     "shadcn": {
-      "source": "shadcn/ui",
-      "sourceType": "github",
+      "computedHash": "66d3eacc48f78190f343bd90fb45f5c270da3aea86b77f0a4d4efc30d93df966",
       "skillPath": "skills/shadcn/SKILL.md",
-      "computedHash": "0dc0edeeaec2ae491ae506806517866a3f9bd48d04e0458feb37e0252862891f"
+      "source": "shadcn/ui",
+      "sourceType": "github"
     },
     "tdd": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
+      "computedHash": "ce64d0ee73f35c0dcb09d1f9ce83c2ab1bc365f38329dc547eb0e1197f2115c6",
       "skillPath": "skills/engineering/tdd/SKILL.md",
-      "computedHash": "78b31b2120c5fe7aced1cebfd4c7c94acb0037fd4f89c83c67584414aa4173bd"
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     },
     "vercel-react-best-practices": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/react-best-practices/SKILL.md",
-      "computedHash": "6b526d013e28073246a36f99b529bc43745d30832ecfa8217b359c34f260ca6b"
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
