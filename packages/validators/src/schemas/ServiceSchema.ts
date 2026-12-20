@@ -28,7 +28,8 @@ const baseServiceSchema = z.object({
     .number('Obrigatório definir o preço do serviço.')
     .min(0.01, 'O preço tem que ser maior que R$ 0,00.'),
   duration: z
-    .number('Obrigatório definir o tempo de duração do serviço.')
+    .number('A duração do serviço deve ser um número.')
+    .int('A duração do serviço deve ser um número inteiro de minutos.')
     .min(1, 'Os minutos tem que ser maior que 0.'),
   status: z.boolean(),
   assignToAllEmployees: z.boolean(),

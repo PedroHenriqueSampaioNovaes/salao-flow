@@ -80,7 +80,14 @@ export default function CreateServiceDialogContent({
               placeholder="Duração do serviço"
               aria-invalid={!!errors.duration}
               type="number"
-              min={0}
+              inputMode="numeric"
+              min={1}
+              step={1}
+              onKeyDown={(e) => {
+                if (['e', 'E', '+', '-', '.', ','].includes(e.key)) {
+                  e.preventDefault();
+                }
+              }}
               {...register('duration', { valueAsNumber: true })}
             />
             <FieldError>{errors.duration?.message}</FieldError>
