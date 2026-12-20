@@ -49,7 +49,7 @@ export function useEditServiceForm({
       error,
     } = await updateServiceAction(service.id, {
       ...data,
-      price: data.price * 100,
+      price: Math.round(data.price * 100),
     });
 
     if (!ok) {
