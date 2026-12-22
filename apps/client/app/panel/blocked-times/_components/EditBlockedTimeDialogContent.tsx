@@ -46,7 +46,7 @@ export default function EditBlockedTimeDialogContent({
         description="Edite os dados do bloqueio."
       />
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <FieldGroup>
           <Field data-invalid={!!errors.name}>
             <FieldLabel htmlFor="customer-name">Nome do bloqueio</FieldLabel>
