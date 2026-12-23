@@ -100,10 +100,6 @@ export class EmployeeScheduleRepository {
       include: {
         employeeScheduleWeekdays: true,
       },
-      omit: {
-        isDefault: true,
-        barbershopId: true,
-      },
     });
 
     return employeeSchedule;
