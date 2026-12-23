@@ -26,7 +26,7 @@ export function useEditExpedientForm({
 
   const expedient = expedients.find((e) => e.id === expedientId);
 
-  const { register, handleSubmit, control, watch, formState } =
+  const { register, handleSubmit, control, watch, resetField, formState } =
     useForm<EmployeeScheduleSchema>({
       resolver: zodResolver(employeeScheduleSchema),
       defaultValues: {
@@ -75,6 +75,7 @@ export function useEditExpedientForm({
     handleSubmit: handleSubmit(onSubmit),
     control,
     watch,
+    resetField,
     errors: formState.errors,
     isSubmitting: formState.isSubmitting,
   };

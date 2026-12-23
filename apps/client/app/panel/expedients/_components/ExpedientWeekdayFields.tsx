@@ -3,7 +3,9 @@
 import {
   Control,
   Controller,
+  FieldErrors,
   UseFormRegister,
+  UseFormResetField,
   UseFormWatch,
 } from 'react-hook-form';
 import { EmployeeScheduleSchema } from '@sistema-barbearia/validators';
@@ -27,16 +29,22 @@ const WEEKDAY_INFOS = [
 const timeInputClassName =
   'w-fit h-auto bg-white px-3 py-1.5 text-center text-sm';
 
+const TIME_FIELDS = ['start', 'end', 'startLunch', 'endLunch'] as const;
+
 interface IExpedientWeekdayFieldsProps {
   control: Control<EmployeeScheduleSchema>;
   register: UseFormRegister<EmployeeScheduleSchema>;
   watch: UseFormWatch<EmployeeScheduleSchema>;
+  resetField: UseFormResetField<EmployeeScheduleSchema>;
+  errors: FieldErrors<EmployeeScheduleSchema>;
 }
 
 export function ExpedientWeekdayFields({
   control,
   register,
   watch,
+  resetField,
+  errors,
 }: IExpedientWeekdayFieldsProps) {
   return (
     <div className="flex flex-col gap-3">
@@ -49,6 +57,15 @@ export function ExpedientWeekdayFields({
         const hasLunch =
           weekdays[index].startLunch != null ||
           weekdays[index].endLunch != null;
+        const dayErrors = errors.weekdays?.[index];
+
+        const restoreEmptyTimes = () => {
+          TIME_FIELDS.forEach((timeField) => {
+            if (weekdays[index][timeField] === '') {
+              resetField(`weekdays.${index}.${timeField}`);
+            }
+          });
+        };
 
         return (
           <div
@@ -66,7 +83,10 @@ export function ExpedientWeekdayFields({
                   render={({ field }) => (
                     <Checkbox
                       checked={field.value}
-                      onCheckedChange={field.onChange}
+                      onCheckedChange={(checked) => {
+                        if (!checked) restoreEmptyTimes();
+                        field.onChange(checked);
+                      }}
                     />
                   )}
                 />
@@ -87,12 +107,14 @@ export function ExpedientWeekdayFields({
                   <Input
                     type="time"
                     className={timeInputClassName}
+                    aria-invalid={!!dayErrors?.start}
                     {...register(`weekdays.${index}.start`)}
                   />
                   <span className="text-xs text-neutral font-medium">às</span>
                   <Input
                     type="time"
                     className={timeInputClassName}
+                    aria-invalid={!!dayErrors?.end}
                     {...register(`weekdays.${index}.end`)}
                   />
                 </div>
@@ -109,6 +131,7 @@ export function ExpedientWeekdayFields({
                       <Input
                         type="time"
                         className={timeInputClassName}
+                        aria-invalid={!!dayErrors?.startLunch}
                         {...register(`weekdays.${index}.startLunch`)}
                       />
                       <span className="text-xs text-neutral font-medium">
@@ -117,6 +140,7 @@ export function ExpedientWeekdayFields({
                       <Input
                         type="time"
                         className={timeInputClassName}
+                        aria-invalid={!!dayErrors?.endLunch}
                         {...register(`weekdays.${index}.endLunch`)}
                       />
                     </>

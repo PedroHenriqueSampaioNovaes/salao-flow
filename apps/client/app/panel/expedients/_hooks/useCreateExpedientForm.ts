@@ -33,7 +33,7 @@ export function useCreateExpedientForm({
 }: UseCreateExpedientFormProps) {
   const { setExpedients } = usePanelContext();
 
-  const { register, handleSubmit, control, watch, formState } =
+  const { register, handleSubmit, control, watch, resetField, formState } =
     useForm<EmployeeScheduleSchema>({
       resolver: zodResolver(employeeScheduleSchema),
       defaultValues: {
@@ -65,6 +65,7 @@ export function useCreateExpedientForm({
     handleSubmit: handleSubmit(onSubmit),
     control,
     watch,
+    resetField,
     errors: formState.errors,
     isSubmitting: formState.isSubmitting,
   };

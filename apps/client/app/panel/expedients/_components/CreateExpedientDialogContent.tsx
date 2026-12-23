@@ -27,8 +27,15 @@ interface ICreateExpedientDialogContentProps {
 export default function CreateExpedientDialogContent({
   closeDialog,
 }: ICreateExpedientDialogContentProps) {
-  const { register, handleSubmit, control, watch, errors, isSubmitting } =
-    useCreateExpedientForm({ closeDialog });
+  const {
+    register,
+    handleSubmit,
+    control,
+    watch,
+    resetField,
+    errors,
+    isSubmitting,
+  } = useCreateExpedientForm({ closeDialog });
 
   return (
     <DialogContent showCloseButton={false} className="sm:max-w-lg">
@@ -57,6 +64,8 @@ export default function CreateExpedientDialogContent({
               control={control}
               register={register}
               watch={watch}
+              resetField={resetField}
+              errors={errors}
             />
           </Field>
         </FieldGroup>

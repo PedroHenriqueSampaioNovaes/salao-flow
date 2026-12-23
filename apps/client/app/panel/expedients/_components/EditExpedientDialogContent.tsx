@@ -29,8 +29,15 @@ export default function EditExpedientDialogContent({
   expedientId,
   closeDialog,
 }: IEditExpedientDialogContentProps) {
-  const { register, handleSubmit, control, watch, errors, isSubmitting } =
-    useEditExpedientForm({ expedientId, closeDialog });
+  const {
+    register,
+    handleSubmit,
+    control,
+    watch,
+    resetField,
+    errors,
+    isSubmitting,
+  } = useEditExpedientForm({ expedientId, closeDialog });
 
   return (
     <DialogContent showCloseButton={false} className="sm:max-w-lg">
@@ -59,6 +66,8 @@ export default function EditExpedientDialogContent({
               control={control}
               register={register}
               watch={watch}
+              resetField={resetField}
+              errors={errors}
             />
           </Field>
         </FieldGroup>
